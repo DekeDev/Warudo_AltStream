@@ -7,7 +7,7 @@ using Warudo.Core.Data;
 
 namespace DEKE.AltStream {
     [NodeType(Id = "d4af7e8c-16a2-406a-b7a7-1da628416766", Title = "On AltStream Reward Redeemed", Category = "AltStream Integration")]
-    public class RewardRedeemedNode : TriggerNode {
+    public class RewardRedeemedNode : EventNode {
         protected override EventType EventType { get; set; } = EventType.RewardRedeemed;
         
         [DataInput] [Description("Reward to check")] [AutoComplete(nameof(AutoCompleteRewardName), forceSelection: true)]

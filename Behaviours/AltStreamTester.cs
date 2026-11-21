@@ -19,7 +19,7 @@ namespace DEKE.AltStream {
                 ConnectToAltStream();
             }
 
-            string url = Endpoints.Rewards.Replace("[channel_name]", userName);
+            string url = Endpoints.Rewards.Replace(Strings.PlaceholderChannelName, userName);
             ApiRequest<RewardsData> request = new(url, botToken, OnRewardDataReceived);
         }
         

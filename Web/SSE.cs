@@ -72,15 +72,23 @@ namespace DEKE.AltStream {
         /// <param name="data"></param>
         private void SseDownloadHandler_OnMessageReceived(string data) {
             StreamData streamData = JsonConvert.DeserializeObject<StreamData>(data);
-            EventType eventType = EventType.Null;
+
+            // We just exit out if the data type is invalid for some reason.
+            if (streamData.type == string.Empty) return;
             
-            if (streamData.type != string.Empty) {
-                if (streamData.type == "redemption") {
-                    eventType = EventType.RewardRedeemed;
-                    Debug.Log($"[DEKE.AltStream.SSEConnector] Event is a Reward Redemption. Reward Name: {streamData.redemption.rewardName}");
-                }
-                EventReceived?.Invoke(eventType, streamData);
-            }
+            EventType eventType = streamData.type switch {
+                "redemption" => EventType.RewardRedeemed,
+                "message" or "reply" => EventType.MessageReceived,
+                "highlight" => EventType.MessageHighlighted,
+                "tip" => EventType.TipReceived,
+                "subscription" => EventType.UserSubscribed,
+                "raid_received" => EventType.RaidReceived,
+                "delete" => EventType.MessageDeleted,
+                "clear" => EventType.ChatCleared,
+                _ => EventType.Null,
+            };
+
+            EventReceived?.Invoke(eventType, streamData);
         }
         
         /// <summary>

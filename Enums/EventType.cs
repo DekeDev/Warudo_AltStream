@@ -1,5 +1,5 @@
 ﻿namespace DEKE.AltStream {
     public enum EventType {
-        Null, RewardRedeemed
+        Null, RewardRedeemed, MessageReceived, MessageHighlighted, TipReceived, UserSubscribed, RaidReceived, MessageDeleted, ChatCleared
     }
 }

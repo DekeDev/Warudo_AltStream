@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using Warudo.Core;
 using Warudo.Core.Attributes;
@@ -15,8 +14,9 @@ namespace DEKE.AltStream {
     [PluginType(Id = "DEKE.AltStream", Name = "AltStream Integration", Description = Info, Author = "DEKE", Version = "0.2.0",
         NodeTypes = new [] {
             typeof(RewardRedeemedNode),
+            typeof(MessageReceivedNode),
             typeof(GetRewardDataNode),
-            typeof(GetEventAuthorData),
+            typeof(GetEventAuthorDataNode),
         },
         Icon = SVG.Logo)]
     public class AltStream : Plugin {
@@ -35,8 +35,8 @@ namespace DEKE.AltStream {
 #region Warudo flow properties
         [Mixin] public ToolbarItemMixin ToolbarItem;
         
-        [Markdown(primary: true)] public const string Info = "Plugin with useful nodes to interact with the AltStream API";
-        [Markdown] public string PluginHelp = "Make sure to use the correct capitalization for your user name and be careful about not showing your bot token on stream!";
+        [Markdown(primary: true)] public const string Info = Strings.PluginInfo;
+        [Markdown] public string PluginHelp = Strings.PluginHelp;
         
         [DataInput] public string UserName;
         [DataInput] public string BotToken;
@@ -45,7 +45,7 @@ namespace DEKE.AltStream {
         
         [Trigger] public void CreateBotToken() => OpenDashboardBotSettings();
         
-        [Markdown] public string ConnectionStatus = "Disconnected from AltStream Service";
+        [Markdown] public string ConnectionStatus = Strings.SSEStatusStrings[SSEStatus.Disconnected];
         
         [Trigger] public void ConnectToAltstream() => DoConnect();
         [Trigger] public void Disconnect() => DoDisconnect();
@@ -67,9 +67,9 @@ namespace DEKE.AltStream {
         }
 
         private void UpdateTokenHelpText(string from = "", string to = "") {
-            string user = UserName == string.Empty ? "[your_username]" : UserName;
+            string user = UserName == string.Empty ? Strings.PlaceholderChannelName : UserName;
             
-            TokenHelp = $"You can create a new bot token at https://altstream.online/{user}/settings?tab=bot";
+            TokenHelp = Strings.TokenHelp.Replace(Strings.PlaceholderChannelName, user);
             BroadcastDataInput(nameof(TokenHelp));
         }
 
@@ -105,10 +105,10 @@ namespace DEKE.AltStream {
         private void DoRebuild() {
             Cache = new Cache(UserName, BotToken);
         }
-
+        
         private void OpenDashboardBotSettings() {
             if (UserName != string.Empty) {
-                Application.OpenURL($"https://altstream.online/{UserName}/settings?tab=bot");
+                Application.OpenURL(Endpoints.DashboardURL.Replace(Strings.PlaceholderChannelName, UserName));
             }
         }
         
@@ -135,7 +135,7 @@ namespace DEKE.AltStream {
             BroadcastDataInput(nameof(ConnectionStatus));
             
             ToolbarItem.SetEnabled(m_sseStatus == SSEStatus.Connected);
-            ToolbarItem.SetTooltip(m_sseStatus == SSEStatus.Connected ? "Connected to AltStream!" : "Disconnected.");
+            ToolbarItem.SetTooltip(Strings.SSEStatusStrings[m_sseStatus]);
         }
         
         private void SSE_OnEventReceived(EventType eventType, StreamData streamData) {

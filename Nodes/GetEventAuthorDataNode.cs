@@ -3,7 +3,7 @@ using Warudo.Core.Attributes;
 
 namespace DEKE.AltStream {
     [NodeType(Id = "4201f526-5f3c-4460-8a7a-8e1abddcbefa", Title = "Get AltStream Event Author Data", Category = "AltStream Integration")]
-    public class GetEventAuthorData : DataNode {
+    public class GetEventAuthorDataNode : DataNode {
         [DataInput] [Description("Reward to retrieve data for")]
         public StreamData Data;
 

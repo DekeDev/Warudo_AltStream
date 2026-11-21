@@ -3,7 +3,7 @@ using Warudo.Core.Attributes;
 using Warudo.Core.Graphs;
 
 namespace DEKE.AltStream {
-    public abstract class TriggerNode : Node {
+    public abstract class EventNode : Node {
         protected abstract EventType EventType { get; set; }
         protected StreamData CurrentData { get; set; }
         protected AltStream MyPlugin;

@@ -20,7 +20,7 @@ namespace DEKE.AltStream {
         }
 
         private void CacheRewards() {
-            string url = Endpoints.Rewards.Replace("[channel_name]", m_user);
+            string url = Endpoints.Rewards.Replace(Strings.PlaceholderChannelName, m_user);
             ApiRequest<RewardsData> request = new(url, m_token, OnRewardDataReceived);
         }
 
