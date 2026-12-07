@@ -6,6 +6,9 @@ using Warudo.Core.Attributes;
 using Warudo.Core.Data;
 
 namespace DEKE.AltStream {
+    /// <summary>
+    /// Event Node that gets triggered when a user redeemes a channel point reward.
+    /// </summary>
     [NodeType(Id = "d4af7e8c-16a2-406a-b7a7-1da628416766", Title = "On AltStream Reward Redeemed", Category = "AltStream Integration")]
     public class RewardRedeemedNode : EventNode {
         protected override EventType EventType { get; set; } = EventType.RewardRedeemed;
@@ -22,15 +25,15 @@ namespace DEKE.AltStream {
             }).ToList());
         }
         
-        protected override void Plugin_OnEventReceived(EventType eventType, StreamData streamData) {
-            base.Plugin_OnEventReceived(eventType, streamData);
+        protected override void Plugin_OnEventReceived(EventType eventType, EventData eventData) {
+            base.Plugin_OnEventReceived(eventType, eventData);
             if (EventType != eventType) {
                 Debug.Log($"[DEKE.AltStream.RewardRedeemedNode] EventType ({eventType}) doesn't match!");
                 return;
             }
             
-            if (RewardName != streamData.redemption.rewardName) {
-                Debug.Log($"[DEKE.AltStream.RewardRedeemedNode] RewardName ({streamData.redemption.rewardName}) doesn't match!");
+            if (RewardName != eventData.redemption.rewardName) {
+                Debug.Log($"[DEKE.AltStream.RewardRedeemedNode] RewardName ({eventData.redemption.rewardName}) doesn't match!");
                 return;
             }
             

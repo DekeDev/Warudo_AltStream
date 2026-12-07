@@ -1,6 +1,9 @@
 ﻿using System;
 
 namespace DEKE.AltStream {
+    /// <summary>
+    /// Data container for caching channel point rewards data for a given channel.
+    /// </summary>
     [Serializable]
     public class RewardsData : IDataContainer {
         public Data data;

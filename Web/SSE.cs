@@ -12,7 +12,7 @@ namespace DEKE.AltStream {
     /// </summary>
     public class SSE {
         public event Action<SSEStatus> ConnectionStatusChanged;
-        public event Action<EventType, StreamData> EventReceived;
+        public event Action<EventType, EventData> EventReceived;
         
         private readonly string m_user;
         private readonly string m_token;
@@ -71,12 +71,12 @@ namespace DEKE.AltStream {
         /// </summary>
         /// <param name="data"></param>
         private void SseDownloadHandler_OnMessageReceived(string data) {
-            StreamData streamData = JsonConvert.DeserializeObject<StreamData>(data);
+            EventData eventData = JsonConvert.DeserializeObject<EventData>(data);
 
             // We just exit out if the data type is invalid for some reason.
-            if (streamData.type == string.Empty) return;
+            if (eventData.type == string.Empty) return;
             
-            EventType eventType = streamData.type switch {
+            EventType eventType = eventData.type switch {
                 "redemption" => EventType.RewardRedeemed,
                 "message" or "reply" => EventType.MessageReceived,
                 "highlight" => EventType.MessageHighlighted,
@@ -88,7 +88,7 @@ namespace DEKE.AltStream {
                 _ => EventType.Null,
             };
 
-            EventReceived?.Invoke(eventType, streamData);
+            EventReceived?.Invoke(eventType, eventData);
         }
         
         /// <summary>

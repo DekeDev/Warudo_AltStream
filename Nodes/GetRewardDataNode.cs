@@ -6,6 +6,9 @@ using Warudo.Core.Attributes;
 using Warudo.Core.Data;
 
 namespace DEKE.AltStream {
+    /// <summary>
+    /// Node that outputs all relevant channel points rewards info from the currently cached list of rewards.
+    /// </summary>
     [NodeType(Id = "b0bec425-4b63-4226-92b3-24252f6ddb2b", Title = "Get AltStream Reward Data", Category = "AltStream Integration")]
     public class GetRewardDataNode : DataNode {
         private List<RewardsData.Reward> m_rewards;

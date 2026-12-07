@@ -2,9 +2,13 @@
 using Warudo.Core.Graphs;
 
 namespace DEKE.AltStream {
+    /// <summary>
+    /// Node that allows extracting additional information from a <see cref="EventData.Redemption"/>. Requires the original <see cref="EventData"/>
+    /// to be an actual redemption, otherwise the necessary data will not be present.
+    /// </summary>
     [NodeType(Id = "9d867ef8-aba2-4812-b221-0077bf4c9268", Title = "Get AltStream Reward Redemption Data", Category = "AltStream Integration")]
     public class GetRedemptionDataNode : DataNode {
-        private StreamData.Redemption m_redemption;
+        private EventData.Redemption m_redemption;
         private string m_from;
         private string m_userInput;
         private int m_cost;
@@ -25,7 +29,7 @@ namespace DEKE.AltStream {
         }
         
         [DataInput] [Description("Redemption Data; must be connected to \"Reward Redeemed\" node.")] [Label("Event Data")]
-        public StreamData EventData;
+        public EventData EventData;
 
         [DataOutput] [Label("From")]
         public string GetFrom() => m_from; 

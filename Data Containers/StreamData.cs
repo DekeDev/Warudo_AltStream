@@ -8,7 +8,7 @@ namespace DEKE.AltStream {
     /// Data structure and docs based on API code provided by fletch (codeberg.org/fletchmakes)
     /// </summary>
     [Serializable]
-    public class StreamData : IDataContainer {
+    public class EventData : IDataContainer {
         /// <summary>Message ID</summary>
         public string id;
         /// <summary>Message type</summary>

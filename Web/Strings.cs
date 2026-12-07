@@ -1,6 +1,9 @@
 ﻿using System.Collections.Generic;
 
 namespace DEKE.AltStream {
+    /// <summary>
+    /// Collection of important strings used throughout the plugin.
+    /// </summary>
     public static class Strings {
         public static Dictionary<SSEStatus, string> SSEStatusStrings = new() {
             {SSEStatus.Disconnected, "Disconnected from AltStream"},

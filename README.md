@@ -6,7 +6,7 @@
 ### Download & Installation
 
 ---
-You can grab the latest version of the Plugin from the release page.
+You can grab the latest version of the Plugin from the [release page](https://github.com/DekeDev/Warudo_AltStream/releases).
 
 To install the plugin, put the downloaded `.warudo` file into your `steamapps/common/Warudo/Warudo_Data/StreamingAssets/Plugins` folder.
 

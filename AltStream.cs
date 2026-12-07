@@ -20,7 +20,7 @@ namespace DEKE.AltStream {
         },
         Icon = SVG.Logo)]
     public class AltStream : Plugin {
-        public event Action<EventType, StreamData> EventReceived;
+        public event Action<EventType, EventData> EventReceived;
         public event Action SceneLoaded;
         
         private SSE m_sse;
@@ -138,8 +138,8 @@ namespace DEKE.AltStream {
             ToolbarItem.SetTooltip(Strings.SSEStatusStrings[m_sseStatus]);
         }
         
-        private void SSE_OnEventReceived(EventType eventType, StreamData streamData) {
-            EventReceived?.Invoke(eventType, streamData);
+        private void SSE_OnEventReceived(EventType eventType, EventData eventData) {
+            EventReceived?.Invoke(eventType, eventData);
         }
     }
 }
