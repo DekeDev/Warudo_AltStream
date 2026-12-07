@@ -17,6 +17,7 @@ namespace DEKE.AltStream {
             typeof(MessageReceivedNode),
             typeof(GetRewardDataNode),
             typeof(GetEventAuthorDataNode),
+            typeof(GetRedemptionDataNode),
         },
         Icon = SVG.Logo)]
     public class AltStream : Plugin {
