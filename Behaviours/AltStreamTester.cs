@@ -45,6 +45,7 @@ namespace DEKE.AltStream {
 
                 Debug.Log("[DEKE.AltStream.AltStreamTester] Creating new SSE Handler");
                 m_sse = new SSE(userName, botToken);
+                m_sse.ConnectToStream();
             }
         }
 

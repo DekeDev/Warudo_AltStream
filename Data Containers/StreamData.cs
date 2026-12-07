@@ -16,7 +16,7 @@ namespace DEKE.AltStream {
         /// <summary>How the chat message was created - "local" is a user typing into the chatbox</summary>
         public string source;
         /// <summary>Epoch time when the message was sent</summary>
-        public int sentAt;
+        public ulong sentAt;
         /// <summary>Details about the event's author</summary>
         public User author;
         /// <summary>Details about the event's message</summary>
@@ -125,12 +125,20 @@ namespace DEKE.AltStream {
         public class KofiEvent {
             /// <summary>Text username that matches the "from" field on Ko-Fi donations</summary>
             public string from;
+            /// <summary>Actual username on Ko-Fi</summary>
+            public string username;
             /// <summary>Decimal amount (String) of the donation (i.e. "5.00")</summary>
             public string amount;
             /// <summary>Currency code of the donation (i.e. "USD")</summary>
-            public string currencyCode;
+            public string currency;
             /// <summary>Optional message that was sent along with the donation</summary>
             public string message;
+            /// <summary>If type is "subscription", the name of the tier subscribed at</summary>
+            public string tierName;
+            /// <summary>Whether or not this is the first subscription payment</summary>
+            public bool? isFirstSubscriptionPayment;
+            /// <summary>If type is "shop", which items were purchased</summary>
+            public string items;
         }
 
         /// <summary>
@@ -155,6 +163,8 @@ namespace DEKE.AltStream {
             public int cost;
             /// <summary>Name of this channel's channel points</summary>
             public string pointsName;
+            /// <summary>Text the user added to the redemption</summary>
+            public string userInput;
         }
     }
 }
