@@ -41,6 +41,14 @@ After you copied the plugin to Warudo's plugin folder, you'll be able to set it 
    
 *For more information on how to use Warudo's blueprints, please refer to the [Warudo Documentation](https://docs.warudo.app/docs/blueprints/overview).*
 
+### How to work with Event Nodes
+
+---
+Event Nodes (which means any node that starts with **"On..."**) will output an **Event Data** object that can be interrogated for additional information. For example, if you would like to get more data from a channel point redemption, you would connect a **Get AltStream Reward Redemption Data** node like so:
+<p align="center"><img src=".img/warudo_event_data.png" alt="Event Data Setup" height="250"/></p>
+
+Make sure that you connect the **Event Data** port so that the information you need can actually get extracted.
+
 ### Known issues
 
 ---
